@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+apscheduler<4
+httpx
+feedparser
+beautifulsoup4
+trafilatura
+playwright
+python-dotenv
