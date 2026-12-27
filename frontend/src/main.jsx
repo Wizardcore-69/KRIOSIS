@@ -4,10 +4,18 @@ import "./index.css";
 
 const NAME = "Kriosis";
 const TABS = [["", "For you"], ["tech", "Technology"], ["football", "Football"]];
+const API_BASE_URL = import.meta.env.VITE_API_URL;
+
 async function api(path, options) {
-  const res = await fetch(`/api${path}`, options);
+  const res = await fetch(`${API_BASE_URL}/api${path}`, options);
   const data = await res.json().catch(() => null);
-  if (!res.ok || data === null) throw new Error(data?.detail || "The server is waking up. Try again in a minute.");
+
+  if (!res.ok || data === null) {
+    throw new Error(
+      data?.detail || "The server is waking up. Try again in a minute."
+    );
+  }
+
   return data;
 }
 function ago(date) {
